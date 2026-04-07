@@ -1,0 +1,37 @@
+[
+  {
+    "model": "digestapi.category",
+    "pk": 1,
+    "fields": {
+      "name": "fantasy"
+    }
+  },
+  {
+    "model": "digestapi.category",
+    "pk": 2,
+    "fields": {
+      "name": "romantasy"
+    }
+  },
+  {
+    "model": "digestapi.category",
+    "pk": 3,
+    "fields": {
+      "name": "non-fiction"
+    }
+  },
+  {
+    "model": "digestapi.category",
+    "pk": 4,
+    "fields": {
+      "name": "self-help"
+    }
+  },
+  {
+    "model": "digestapi.category",
+    "pk": 5,
+    "fields": {
+      "name": "sci-fi"
+    }
+  }
+]
