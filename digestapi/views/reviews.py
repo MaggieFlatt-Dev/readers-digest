@@ -8,7 +8,7 @@ class ReviewSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Review
-        fields = ['id', 'book', 'user', 'rating', 'comment', 'date_posted', 'is_owner']
+        fields = ['id', 'rating', 'comment', 'date_posted', 'book', 'user_id', 'is_owner']
         read_only_fields = ['user']
 
     def get_is_owner(self, obj):
@@ -33,7 +33,7 @@ class ReviewViewSet(viewsets.ViewSet):
         # values from the request payload using `request.data`
         chosen_book = Book.objects.get(pk=request.data['book'])
 
-        review = Review() 
+        review = Review()
         review.user = request.user
         review.book = chosen_book
         review.rating = request.data['rating']
@@ -48,6 +48,7 @@ class ReviewViewSet(viewsets.ViewSet):
             # Return the serialized data with 201 status code
           return Response(serialized.data, status=status.HTTP_201_CREATED)
         except Exception as ex:
+            print(ex)
             return Response(None, status=status.HTTP_400_BAD_REQUEST)
 
     def retrieve(self, request, pk=None):
