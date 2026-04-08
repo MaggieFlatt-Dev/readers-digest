@@ -1,0 +1,34 @@
+Table Auth_user {
+id int pk
+}
+
+Table Book {
+user int [ref: > Auth_user.id]
+id int pk
+title varchar
+author varchar
+isbn_number int
+cover_image varchar
+}
+
+Table Category {
+id int pk
+name varchar
+}
+
+Table BookCategory {
+  id int pk
+  book int [ref: > Book.id]
+  category_id int [ref: > Category.id]
+  created_at datetime
+}
+
+Table Review {
+id int pk
+user int [ref: > Auth_user.id]
+book int [ref: > Book.id]
+rating int 
+comment varchar 
+date_posted datetime 
+}
+
