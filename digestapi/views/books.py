@@ -6,9 +6,14 @@ from .categories import CategorySerializer
 
 
 class BookSerializer(serializers.ModelSerializer):
-    is_owner = serializers.SerializerMethodField()
+    # Override default serialization to replace foreign keys
+    # with expanded related resource. By default, this would
+    # be a list of integers (e.g. [2, 4, 9]).
     categories = CategorySerializer(many=True)
+    # Declare that an ad-hoc property should be included in JSON
+    is_owner = serializers.SerializerMethodField()
 
+    # Function containing instructions for ad-hoc property
     def get_is_owner(self, obj):
         # Check if the authenticated user is the owner
         return self.context['request'].user == obj.user
@@ -22,7 +27,7 @@ class BookViewSet(viewsets.ViewSet):
 
     def list(self, request):
         books = Book.objects.all()
-        serializer = BookSerializer(books, many=True, context={'request': request})
+        serializer = BookSerializer(books, many=True, context={'request': request}) # Allow serializer to access request
         return Response(serializer.data)
 
     def retrieve(self, request, pk=None):
@@ -74,7 +79,7 @@ class BookViewSet(viewsets.ViewSet):
                 book.save()
 
                 category_ids = request.data.get('categories', [])
-                book.categories.set(category_ids)
+                book.categories.set([category['id'] for category in category_ids])
 
                 serializer = BookSerializer(book, context={'request': request})
                 return Response(None, status.HTTP_204_NO_CONTENT)
